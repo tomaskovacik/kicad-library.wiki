@@ -71,6 +71,49 @@ PULL P2_0 and ENA DOWN DIRECTLY TO GROUND! reset! -> IS206X_012_DUALMODESPK2.1_E
 write new eeprom, do not forget check "Load default in into IP" on third screen of MPET.exe
 
 
+code for stm32:
+```
+#define BLUETOOTH_EEPROM_UPLOAD PA4 //goes to P2_0
+#define BLUETOOTH_FLASH_UPLOAD PA5 //goes to P2_4
+#define BLUETOOTH_EAN PA6 //goes to EAN
+#define BLUETOOTH_RESET PB14
+
+void setup() {
+  Serial.begin(115200);
+  Serial3.begin(115200); //Serial3 => TX = PB10, RX = PB11
+//  pinMode(BLUETOOTH_EEPROM_UPLOAD, OUTPUT);
+//  digitalWrite(BLUETOOTH_EEPROM_UPLOAD, LOW);
+//  pinMode(BLUETOOTH_FLASH_UPLOAD, OUTPUT);
+//  digitalWrite(BLUETOOTH_FLASH_UPLOAD, LOW);
+//  pinMode(BLUETOOTH_RESET, OUTPUT);
+//  digitalWrite(BLUETOOTH_RESET, LOW);
+  delay(100);
+  digitalWrite(BLUETOOTH_RESET, HIGH);
+}
+
+void loop() {
+//  Serial.println("Start\nsending 0x0120fc00:");
+//  delay(1000);
+//  Serial3.write(0x01);
+//  Serial3.write(0x20);
+//  Serial3.write(0xFC);
+//  Serial3.write(0x00);
+//  Serial.println("responce:");
+//  while (Serial3.available()) {    // If anything comes in Serial1 (pins 0 & 1)
+//    Serial.write(Serial3.read());   // read it and send it out Serial (USB)
+//  }
+//  delay(1000);
+  while (1) {
+    if (Serial3.available()) {    // If anything comes in Serial1 (pins 0 & 1)
+      Serial.write(Serial3.read());   // read it and send it out Serial (USB)
+    }
+    if  (Serial.available()) {     // If anything comes in Serial (USB),
+      Serial3.write(Serial.read());   // read it and send it out Serial1 (pins 0 & 1)
+    }
+  }
+  //delay(100);
+}
+```
 
 
 
